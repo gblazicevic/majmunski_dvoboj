@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "map": "jungle",
+  "seed": 453794856,
+  "startedAt": "2026-12-11T15:38:56.599Z",
+  "updatedAt": "2026-12-11T15:38:56.646Z",
+  "finishedAt": null,
+  "turn": 1,
+  "current": 0,
+  "wind": 0.65,
+  "winner": null,
+  "score": [
+    0,
+    0
+  ],
+  "point": 1,
+  "pointHistory": [],
+  "pendingRevive": false,
+  "nextStarter": null,
+  "craters": [],
+  "log": [],
+  "players": [
+    {
+      "name": "Igrač 1",
+      "look": {
+        "fur": "#9a5425",
+        "furDark": "#64340f",
+        "face": "#efc89b",
+        "band": "#d62828",
+        "hat": "santa"
+      },
+      "hp": 200,
+      "maxHp": 200,
+      "money": 0,
+      "selected": "banana",
+      "unlocked": {
+        "banana": true
+      },
+      "ammo": {
+        "banana": -1
+      },
+      "x": 110,
+      "y": 0,
+      "stats": {
+        "shots": 0,
+        "hits": 0,
+        "head": 0,
+        "torso": 0,
+        "legs": 0,
+        "splash": 0,
+        "damageDealt": 0,
+        "damageTaken": 0,
+        "moneyEarned": 0,
+        "moneySpent": 0
+      }
+    },
+    {
+      "name": "Igrač 2",
+      "look": {
+        "fur": "#5c6878",
+        "furDark": "#3a4350",
+        "face": "#dcd0bd",
+        "band": "#2b7de9",
+        "hat": "elf"
+      },
+      "hp": 200,
+      "maxHp": 200,
+      "money": 0,
+      "selected": "banana",
+      "unlocked": {
+        "banana": true
+      },
+      "ammo": {
+        "banana": -1
+      },
+      "x": 1170,
+      "y": 0,
+      "stats": {
+        "shots": 0,
+        "hits": 0,
+        "head": 0,
+        "torso": 0,
+        "legs": 0,
+        "splash": 0,
+        "damageDealt": 0,
+        "damageTaken": 0,
+        "moneyEarned": 0,
+        "moneySpent": 0
+      }
+    }
+  ]
+}

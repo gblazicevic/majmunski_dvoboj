@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Majmunski dvoboj 🍌</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍌</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="view">
+      <canvas id="game" width="1280" height="720"></canvas>
+
+      <!-- Gornji HUD -->
+      <div id="hud">
+        <div class="pcard" id="pc0">
+          <div class="pname"></div>
+          <div class="hpbar"><div class="hpfill"></div><span class="hptext"></span></div>
+          <div class="money"></div>
+        </div>
+        <div id="centerInfo">
+          <div id="scoreInfo"></div>
+          <div id="turnInfo"></div>
+          <div id="windInfo"></div>
+        </div>
+        <div class="pcard right" id="pc1">
+          <div class="pname"></div>
+          <div class="hpbar"><div class="hpfill"></div><span class="hptext"></span></div>
+          <div class="money"></div>
+        </div>
+      </div>
+
+      <!-- Glavni izbornik -->
+      <div class="overlay" id="menu">
+        <div class="menurow">
+        <div class="panel side" id="cust0"></div>
+        <div class="panel main">
+          <h1>🐒 Majmunski dvoboj 🍌</h1>
+          <p class="sub">Dva majmuna, jedna planina i puno banana.</p>
+          <div class="names">
+            <label><span class="dot p0"></span>Igrač 1 <input id="name0" maxlength="14" placeholder="Igrač 1"></label>
+            <label><span class="dot p1"></span>Igrač 2 <input id="name1" maxlength="14" placeholder="Igrač 2"></label>
+          </div>
+          <div class="btnrow">
+            <button class="big" id="btnNew">Nova runda</button>
+            <button class="big alt hidden" id="btnContinue">Nastavi spremljenu rundu</button>
+          </div>
+          <div class="howto">
+            <h3>Kako se igra</h3>
+            <ul>
+              <li><b>Ciljanje:</b> pritisni lijevu tipku miša bilo gdje i <b>povuci prema meti</b>. Što dulje povučeš, to je hitac jači. Smjer povlačenja određuje kut (više / niže).</li>
+              <li>Pusti tipku za hitac. Desni klik ili <kbd>Esc</kbd> poništava ciljanje.</li>
+              <li><b>Šteta i novac:</b> glava najviše, trup manje, noge najmanje. Svaki majmun ima 200 HP.</li>
+              <li><b>Bodovi:</b> kad srušiš protivnika, dobivaš bod (npr. 1:0). Oba majmuna ožive s punim zdravljem, a mapa, novac, oružja i streljivo ostaju kakvi jesu.</li>
+              <li>Planinu možeš <b>razbiti</b> i gađati kroz nju, ili gađati <b>preko</b> nje. Pazi na vjetar!</li>
+              <li>Novcem kupuješ redom: kamen → praćku → luk → kremenjaču → AK-47 → bazooku. Tipka <kbd>B</kbd> otvara trgovinu, <kbd>1</kbd>–<kbd>7</kbd> biraju oružje.</li>
+            </ul>
+          </div>
+          <div class="maps">
+            <h3>Mapa</h3>
+            <div id="mapList"></div>
+          </div>
+          <div class="saveinfo" id="menuSaveInfo"></div>
+        </div>
+        <div class="panel side" id="cust1"></div>
+        </div>
+      </div>
+
+      <!-- Trgovina -->
+      <div class="overlay hidden" id="shop">
+        <div class="panel wide">
+          <button class="close" id="shopClose" title="Zatvori (Esc)">✕</button>
+          <h2 id="shopTitle">Trgovina</h2>
+          <p class="sub" id="shopSub"></p>
+          <div id="shopList"></div>
+          <p class="note">Zarada po pogotku: glava <b>+60$</b>, trup <b>+35$</b>, noge <b>+20$</b>, eksplozija u blizini <b>+20$</b>. Kupnja ne troši potez.</p>
+        </div>
+      </div>
+
+      <!-- Uređivač lica -->
+      <div class="overlay hidden" id="faceEditor">
+        <div class="panel faceed">
+          <button class="close" id="faceClose" title="Zatvori (Esc)">✕</button>
+          <h2>📷 Namjesti lice — <span id="faceWho"></span></h2>
+          <p class="sub">Povuci sliku mišem, a kotačićem ili sliderom zumiraj. Oči stavi na isprekidanu liniju.</p>
+          <div class="facerow">
+            <canvas id="faceCanvas" width="300" height="300"></canvas>
+            <div class="faceside">
+              <div class="lbl">Pregled</div>
+              <canvas id="facePreview" width="150" height="170"></canvas>
+              <button class="hatbtn" id="faceOther">🖼️ Druga slika</button>
+            </div>
+          </div>
+          <div class="setting">
+            <label for="faceZoom">🔍 Zoom</label>
+            <input type="range" id="faceZoom" min="0" max="100" step="1" value="0">
+            <span class="val" id="faceZoomVal">1.0×</span>
+          </div>
+          <div class="btnrow">
+            <button class="big" id="faceSave">Spremi</button>
+            <button class="big alt" id="faceCancel">Odustani</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Postavke -->
+      <div class="overlay hidden" id="settings">
+        <div class="panel narrow">
+          <button class="close" id="settingsClose" title="Zatvori (Esc)">✕</button>
+          <h2>⚙️ Postavke</h2>
+          <p class="sub">Namjesti zvuk kako ti paše. Postavke se pamte u pregledniku.</p>
+          <div class="setting">
+            <label for="volMusic">🎵 Glazba</label>
+            <input type="range" id="volMusic" min="0" max="100" step="1">
+            <span class="val" id="volMusicVal"></span>
+          </div>
+          <div class="setting">
+            <label for="volSfx">💥 Zvučni efekti</label>
+            <input type="range" id="volSfx" min="0" max="100" step="1">
+            <span class="val" id="volSfxVal"></span>
+          </div>
+          <label class="check"><input type="checkbox" id="muteChk"> Isključi sav zvuk</label>
+          <div class="btnrow">
+            <button class="big" id="settingsDone">Gotovo</button>
+            <button class="big alt" id="settingsReset">Zadano</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rezultat i statistika -->
+      <div class="overlay hidden" id="gameover">
+        <div class="panel">
+          <h1 id="goTitle"></h1>
+          <p class="sub" id="goSub"></p>
+          <table id="goStats"></table>
+          <div class="btnrow">
+            <button class="big" id="btnResume">Nastavi igru</button>
+            <button class="big alt" id="btnRematch">Nova runda</button>
+            <button class="big alt" id="btnMenu">Glavni izbornik</button>
+          </div>
+          <p class="note">Nova runda briše rezultat, mapu, novac, oružja i statistiku te kreće ispočetka.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Donja traka -->
+    <div id="bottom">
+      <div id="weapons"></div>
+      <button id="shopBtn" class="tool">🛒 Trgovina <kbd>B</kbd></button>
+      <button id="statsBtn" class="tool" title="Rezultat i statistika">📊 Rezultat</button>
+      <button id="settingsBtn" class="tool" title="Postavke">⚙️ Postavke</button>
+      <button id="muteBtn" class="tool" title="Isključi sav zvuk">🔊</button>
+      <div id="saveInfo"></div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

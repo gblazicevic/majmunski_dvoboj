@@ -1,0 +1,11 @@
+{
+  "name": "majmunski-dvoboj",
+  "version": "1.0.0",
+  "description": "2D igra na poteze za dva igrača: majmuni se gađaju bananama (i težim stvarima) preko planine u džungli.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "private": true
+}
